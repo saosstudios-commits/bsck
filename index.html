@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script>
+window.__mob=t=>{if(!matchMedia('(pointer:coarse)').matches)return t;
+ const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+ let n=+get('rl.gfx3')||0; if(get('rl.run')==='1')n=Math.min(3,n+1); set('rl.gfx3',n); set('rl.run','1');
+ addEventListener('pagehide',()=>set('rl.run','0'));
+ document.addEventListener('visibilitychange',()=>set('rl.run',document.hidden?'0':'1'));
+ document.addEventListener('webglcontextlost',()=>{set('rl.gfx3',Math.min(3,n+1));set('rl.run','0')},true);
+ const g=WebGL2RenderingContext.prototype,gp=g.getParameter,cap=n<2?1024:512;
+ g.getParameter=function(q){const v=gp.call(this,q);return q===0x0D33?Math.min(v,cap):v};
+ const base={lean:true,msaa:0,reflections:false,bloomStart:2,bloomLevels:3,scale:1};
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ window.__nocrowd=!ios||n>1;
+ // first row is the start level; later rows are used only after a crash
+ const rows=ios?[[2,1.6,1,1024,3,.8,2],[1.5,1.5,1,1024,3,.6,1],[1.25,1.25,1,512,2,.4,1],[1,1,.8,512,2,.2,0]]
+  :[[1.25,1.25,1,1024,3,.6,1],[1,1,1,512,2,.4,1],[1,1,.8,512,2,.2,0],[1,1,.6,256,1,.1,0]];
+ const [maxDpr,dpr,scale,shadow,bloomLevels,density,detail]=rows[n];
+ const p=Object.assign(base,{maxDpr,dpr,scale,shadow,bloomLevels,density,detail});
+ for(const k in t)Object.assign(t[k],p);return t}</script>
+    <meta charset="utf-8" />
+    <script>
+      try{var v=JSON.parse(localStorage.getItem('rimlight.profile.v1')).settings.volumes}catch(e){}
+      if(!v||v.master!==0&&v.music!==0){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.fetchPriority='low';l.href='music/lemme-see-yo-hands-02.6d504d.mp3';document.head.append(l)}
+    </script>
+    <title>RIMLIGHT</title>
+    <meta name="claude:search" content="RIMLIGHT is a 3-on-3 streetball video game, arcade street basketball in the spirit of the early-2000s console classics. You pick three of thirty ballers, chain tricks, throw down superhuman dunks and race to 21 on ten neon-lit courts. Stylized 3D graphics after dark. Keyboard and mouse or gamepad, up to six people on one screen or online with everybody who has the page open." />
+    <meta name="description" content="3-on-3 streetball after dark. Thirty ballers, ten courts, local and online." />
+    <meta name="rimlight:home" content="https://claude.ai/artifact/2thuyLYPwWowLF42xUBX9o" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0a12" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0a12; color: #f4efe6; overflow: hidden; overscroll-behavior: none; }
+      #game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+      #ui { position: fixed; inset: 0; }
+      #stop { position: fixed; inset: 0; display: grid; place-content: center; gap: 12px; padding: 32px; text-align: center; font: 500 18px/1.5 system-ui, sans-serif; background: #0b0a12; z-index: 9; }
+      #stop[hidden] { display: none; }
+      #stop b { font-size: 28px; color: #ff8a1f; }
+      .splash { --u: min(2.4px, calc(100vh / 1080), calc(100vw / 1560)); position: absolute; inset: 0; background: #07060b; }
+      .splash div { position: absolute; left: 50%; top: 50%; width: min(74vw, calc(1420 * var(--u))); transform: translate(-50%, -56%); }
+      .splash svg { display: block; overflow: visible; } .splash path { fill: #15121f; } .splash .h, .splash .c { fill: #ff8a1f; filter: drop-shadow(0 0 7px #ff8a1f); animation: splash 1.5s ease-in-out infinite alternate; } .splash .c { fill: #4fc3ff; filter: drop-shadow(0 0 7px #4fc3ff); animation-delay: -1.5s; }
+      @keyframes splash { from { opacity: 0.12; } to { opacity: 0.85; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-7IR6YfCS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D04asImT.css">
+      <link rel="manifest" href="./manifest.json" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="ui"><div class="splash" role="img" aria-label="RIMLIGHT is loading"><div><svg viewBox="-6 -16 623 132"><path d="M28 0L90 0L105.5 18L101.6 46L86.7 59L96 100L64 100L56 64L50 64L45 100L14 100ZM55.8 23L53 43L67 43L71.5 39L73.2 27L69.8 23ZM141 0L174 0L191.1 42L220 0L253 0L239 100L209 100L216.3 48L193.5 82L177.5 82L164.3 48L157 100L127 100ZM262 0L293 0L282.6 74L317.6 74L315.7 88L302 100L248 100ZM379 0L425 0L440.5 18L438.1 35L407.1 35L407.9 29L403.6 24L393.6 24L387.9 29L382.1 71L386.4 76L396.4 76L402.1 71L403.2 63L394.2 63L397 43L437 43L431.5 82L411 100L365 100L349.5 82L358.5 18ZM452 0L483 0L478 36L500 36L505 0L536 0L522 100L491 100L496.3 62L474.3 62L469 100L438 100ZM545 0L623 0L619.4 26L595.9 26L585.5 100L554.5 100L564.9 26L541.4 26Z"/><path class="h" d="M122.2 -12L130.2 -12L133 -7L117 107L112.8 112L104.8 112L102 107L118 -7Z"/><path class="c" d="M342.2 -12L350.2 -12L353 -7L337 107L332.8 112L324.8 112L322 107L338 -7Z"/></svg></div></div></div>
+    <div id="stop" hidden></div>
+    <noscript>RIMLIGHT needs JavaScript.</noscript>
+  
+  <style>
+#tc{position:fixed;inset:0;z-index:8;pointer-events:none;display:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#tc.on{display:block}
+#tc div{position:absolute;box-sizing:border-box;touch-action:none}
+#tc .b{--s:54px;--c:#fff7ea;width:var(--s);height:var(--s);right:calc(env(safe-area-inset-right,0px) + var(--x));bottom:calc(env(safe-area-inset-bottom,0px) + var(--y));pointer-events:auto;display:grid;place-items:center;background:#0b0a1299;border-bottom:3px solid var(--c);border-radius:30% 8%;transform:skewX(-9deg);color:var(--c);font:400 14px "Sedgwick Ave Display",cursive;text-shadow:0 1px 3px #000;opacity:.7}
+#tc.def .b{--c:#53a6db}
+#tc .b.down{opacity:1;background:#ff8a1fcc;color:#fff}
+#tc .more{display:none}
+#tc.open .more{display:grid}
+#tc #zone{left:0;bottom:0;width:42%;height:72%;pointer-events:auto}
+#tc #js{display:none;width:110px;height:110px;border-radius:50%;border:2px solid #ff8a1f88;pointer-events:none}
+#tc #js.turbo{border-color:#53a6db;box-shadow:0 0 18px #53a6db}
+#tc #js i{position:absolute;left:33px;top:33px;width:40px;height:40px;border-radius:50%;background:#ff8a1fcc}
+</style>
+<div id="tc">
+<div id="zone"></div><div id="js"><i></i></div>
+<div class="b " data-off="shoot|KeyJ" data-def="block|KeyJ" data-mate="rebound|KeyJ" style="--x:18px;--y:30px;--s:82px"></div>
+<div class="b " data-off="pass|KeyF" data-def="switch|KeyF" data-mate="call|KeyF" style="--x:110px;--y:16px;--s:60px"></div>
+<div class="b " data-off="trick|Space" data-def="steal|Space" data-mate="dive|Space" style="--x:104px;--y:90px;--s:60px"></div>
+<div class="b " data-off="lob|KeyE" data-def="shove|KeyE" data-mate="cut|KeyE" style="--x:24px;--y:126px;--s:54px"></div>
+<div class="b " data-off="fake|KeyR" data-def="stance|KeyQ" style="--x:180px;--y:22px;--s:48px"></div>
+<div class="b " data-off="shield|KeyQ" style="--x:176px;--y:86px;--s:48px"></div>
+<div class="b " data-off="special|KeyV" data-def="special|KeyV" data-mate="special|KeyV" style="--x:98px;--y:164px;--s:50px"></div>
+<div class="b " data-off="II|Escape" data-def="II|Escape" data-mate="II|Escape" style="--x:10px;--y:calc(100vh - 100px);--s:40px"></div>
+<div class="b dots" data-off="•••|" data-def="•••|" data-mate="•••|" style="--x:58px;--y:calc(100vh - 100px);--s:40px"></div>
+<div class="b more" data-off="next|KeyX" data-def="next|KeyX" data-mate="next|KeyX" style="--x:58px;--y:calc(100vh - 150px);--s:46px"></div>
+<div class="b more" data-off="mate 1|Digit1" data-def="mate 1|Digit1" data-mate="mate 1|Digit1" style="--x:110px;--y:calc(100vh - 150px);--s:46px"></div>
+<div class="b more" data-off="mate 2|Digit2" data-def="mate 2|Digit2" data-mate="mate 2|Digit2" style="--x:162px;--y:calc(100vh - 150px);--s:46px"></div>
+<div class="b more" data-off="emote|KeyT" data-def="emote|KeyT" data-mate="emote|KeyT" style="--x:214px;--y:calc(100vh - 150px);--s:46px"></div>
+<div class="b more" data-off="camera|KeyC" data-def="camera|KeyC" data-mate="camera|KeyC" style="--x:266px;--y:calc(100vh - 150px);--s:46px"></div>
+<div class="b more" data-off="stats|Tab" data-def="stats|Tab" data-mate="stats|Tab" style="--x:318px;--y:calc(100vh - 150px);--s:46px"></div>
+</div>
+<script>
+(()=>{
+if(!matchMedia('(pointer:coarse)').matches)return;
+const tc=document.getElementById('tc'),js=document.getElementById('js'),knob=js.firstChild,held=new Set(),resets=[];
+const key=(code,down)=>{if(down===held.has(code))return;down?held.add(code):held.delete(code);
+ const k=code==='Space'?' ':code.startsWith('Key')?code[3].toLowerCase():code.replace('Left','');
+ window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:k,bubbles:true,cancelable:true}));};
+const bind=(el,start,move,end)=>{let id=null;
+ el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(id!==null)return;id=e.pointerId;try{el.setPointerCapture(id)}catch{}el.classList.add('down');start(e)});
+ el.addEventListener('pointermove',e=>{if(e.pointerId===id&&move){e.preventDefault();move(e)}});
+ const up=e=>{if(e&&e.pointerId!==id)return;id=null;el.classList.remove('down');end()};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,up));
+ resets.push(()=>up());};
+const buttons=[...tc.querySelectorAll('.b')];
+buttons.forEach(b=>{let cur='';bind(b,()=>{if(b.classList.contains('dots'))tc.classList.toggle('open');cur=b.dataset.code;if(cur)key(cur,true)},null,()=>{if(cur)key(cur,false);cur=''})});
+let mode='';
+const show=m=>{if(m===mode)return;mode=m;tc.classList.toggle('def',m==='def');
+ buttons.forEach(b=>{const v=b.dataset[m];b.style.visibility=v?'':'hidden';if(v){const[l,c]=v.split('|');b.textContent=l;b.dataset.code=c}})};
+show('off');
+// called by the game's HUD each frame; a loose ball keeps the last layout
+window.__mode=s=>{const w=s.view.ball.owner,me=s.localAthletes[0];if(w>=0&&me!==undefined)show(w===me?'off':(w<3)===(me<3)?'mate':'def')};
+let cx=0,cy=0;
+const steer=e=>{let x=(e.clientX-cx)/45,y=(e.clientY-cy)/45;const far=Math.hypot(x,y),m=Math.max(1,far);x/=m;y/=m;knob.style.transform=`translate(${x*35}px,${y*35}px)`;
+ js.classList.toggle('turbo',far>1.6);key('ShiftLeft',far>1.6);key('KeyA',x<-.35);key('KeyD',x>.35);key('KeyW',y<-.35);key('KeyS',y>.35);};
+bind(document.getElementById('zone'),e=>{cx=e.clientX;cy=e.clientY;Object.assign(js.style,{display:'block',left:cx-55+'px',top:cy-55+'px'});knob.style.transform=''},steer,
+ ()=>{js.style.display='none';js.classList.remove('turbo');['ShiftLeft','KeyW','KeyA','KeyS','KeyD'].forEach(c=>key(c,false))});
+setInterval(()=>{const on=!!document.querySelector('.hud')&&!document.querySelector('.m-screen')&&innerWidth>innerHeight;
+ if(on!==tc.classList.contains('on')){tc.classList.toggle('on',on);if(!on){tc.classList.remove('open');resets.forEach(f=>f())}}},200);
+addEventListener('pointerup',async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{}},{once:true});
+})();
+</script>
+  </body>
+</html>
